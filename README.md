@@ -1,6 +1,6 @@
-# NEXUS-Ω — Autonomous General Intelligence Engineering Platform
+# NEXUS-Ω
 
-NEXUS-Ω is a research-driven monorepo for building governed autonomous AI systems, AI-assisted software engineering, learning experiences, and intelligent orchestration. The long-term product combines multimodal intelligence, research and engineering workflows, an LMS and AI tutor, persistent data services, identity/tenancy, a web control plane, and deployment/observability infrastructure.
+Nexus is a workspace for tracking research projects, reviewing model versions and running courses. The Next.js client talks to a FastAPI service backed by PostgreSQL. The [setup instructions](#running-nexus) cover local development and Docker.
 
 ## Architecture at a glance
 
@@ -24,7 +24,7 @@ NEXUS-Ω is a research-driven monorepo for building governed autonomous AI syste
 - External providers and runtimes are replaceable; untrusted content is data, never instructions.
 - A phase is complete only when acceptance criteria, tests, documentation, and security review are recorded.
 
-## Implemented foundations and boundaries
+## Features and limitations
 
 - **Identity and core platform:** authentication, refresh sessions, organization membership/roles, and audit events. Ambiguous multi-organization membership fails closed pending explicit organization selection.
 - **LMS and AI tutor:** course authoring, enrollment, progress, assessments/grading, and persisted tutor conversations with an explicitly disclosed local fallback. A hosted LLM adapter is not yet connected.
@@ -79,5 +79,3 @@ Run database migrations using the repository's Alembic configuration and a corre
 - `docs/architecture.md` describes system boundaries and security assumptions.
 - `docs/roadmap.md` describes the platform's long-horizon delivery plan.
 - `docs/rag/roadmap.md` and `docs/rag/evaluation-protocol.md` describe RAG phases and release gates.
-
-The default branch and feature branches can contain different capabilities. Verify the branch, pull request state, and GitHub Actions checks for the exact revision you intend to use. Do not treat a feature branch as merged or deployment-ready solely because its tests pass.
