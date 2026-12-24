@@ -186,7 +186,7 @@ export default function QuoteCheck() {
                 placeholder="Paste the full text of the article, report, ruling or book passage, or load it from a file." />
               <label className="qc-file">
                 <input type="file" accept=".pdf,.docx,.txt,.md,.html,.htm" onChange={e => loadFile(index, e)} />
-                Load from a file (PDF, Word, text or web page, up to 10 MB)
+                Load from a file (PDF, Word, text or web page, up to {process.env.NEXT_PUBLIC_MAX_UPLOAD_MB ?? 10} MB)
               </label>
               {source.note && <p className="qc-note" role="status">{source.note}</p>}
             </fieldset>

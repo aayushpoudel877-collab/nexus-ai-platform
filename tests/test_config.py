@@ -100,3 +100,19 @@ def test_production_accepts_explicit_origins_and_hosts():
         "https://admin.example.com",
     ]
     assert settings.allowed_host_list == ["api.example.com", "admin.example.com"]
+
+
+@pytest.mark.parametrize(
+    ("given", "used"),
+    [
+        (
+            "postgres://user:p%40ss@db.example.com/nexus?sslmode=require&channel_binding=require",
+            "postgresql+asyncpg://user:p%40ss@db.example.com/nexus?ssl=require",
+        ),
+        ("postgresql://user:pw@localhost:5432/nexus", "postgresql+asyncpg://user:pw@localhost:5432/nexus"),
+        ("postgresql+asyncpg://user:pw@localhost/nexus?ssl=require", "postgresql+asyncpg://user:pw@localhost/nexus?ssl=require"),
+        ("sqlite+aiosqlite:///nexus.db", "sqlite+aiosqlite:///nexus.db"),
+    ],
+)
+def test_database_url_accepts_hosting_addresses(given, used):
+    assert Settings(database_url=given).database_url == used

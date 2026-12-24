@@ -1,8 +1,9 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import AliasChoices, Field, model_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 
 class Settings(BaseSettings):
@@ -32,6 +33,16 @@ class Settings(BaseSettings):
     nexus_ai_model: str = "llama3.2"
     nexus_ai_api_key: str = ""
     nexus_ai_timeout_seconds: float = Field(default=60.0, gt=0, le=120)
+
+    @field_validator("database_url")
+    @classmethod
+    def use_async_driver(cls, value: str) -> str:
+        """Accept the postgres://...?sslmode=require address that hosting services hand out."""
+        if not value.startswith(("postgres://", "postgresql://")):
+            return value
+        url = make_url(value)
+        query = {"ssl": url.query["sslmode"]} if "sslmode" in url.query else {}
+        return url.set(drivername="postgresql+asyncpg", query=query).render_as_string(hide_password=False)
 
     @model_validator(mode="after")
     def validate_production_security_settings(self) -> "Settings":

@@ -1,0 +1,5 @@
+{
+  "buildCommand": "cp -r ../../services ../../migrations . && NEXT_PUBLIC_API_URL=/api/v1 NEXT_PUBLIC_MAX_UPLOAD_MB=4 npm run build",
+  "functions": { "api/index.py": { "maxDuration": 300 } },
+  "rewrites": [{ "source": "/api/v1/(.*)", "destination": "/api/index" }]
+}

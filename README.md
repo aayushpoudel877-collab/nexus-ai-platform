@@ -55,6 +55,8 @@ python scripts/dev.py
 
 The script checks the database connection, applies migrations and starts the API and web app; Ctrl+C stops both. The sandbox execution and workflow orchestrator workers run only under Docker.
 
+**On Vercel:** set the project's Root Directory to `apps/web` and deploy from the repository root. The pages and the API (`apps/web/api/index.py`) then share one address. Without a database, the pages and the Quote Checker work and accounts are off. To turn accounts on, open the project's **Storage** tab, create a PostgreSQL database (Neon has a free plan) in Washington, D.C. (`iad1`), where the API runs, connect it and redeploy. The first visit creates the tables. The workers do not run on Vercel, and it cannot store plugin release artifacts.
+
 The Developer, Governance and Execution pages use two kinds of access: owner/admin actions use your sign-in, and plugin, integration and execution calls use a developer API key that you create on the Developer page and paste into the page. The key is kept only in that browser tab.
 
 ## Development

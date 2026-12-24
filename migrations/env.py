@@ -8,7 +8,7 @@ from services.api.app.db.base import Base
 import services.api.app.models as _models  # noqa: F401
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.database_url)
+config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))  # "%" is special here
 if config.config_file_name:
     fileConfig(config.config_file_name)
 target_metadata = Base.metadata
